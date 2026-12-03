@@ -1,45 +1,42 @@
 {
   "name": "ignite-the-holidays",
-  "version": "3.0.0",
+  "version": "4.0.0",
   "description": "Ignite the Holidays presentation using reveal.js",
   "private": true,
   "scripts": {
-    "prebuild": "node scripts/build-index.js",
-    "build": "npm run prebuild && npm run copy",
-    "copy": "cpx '{slides/**,js/**,resources/**,index.html,node_modules/reveal.js/dist/**,node_modules/reveal.js/plugin/**}' dist",
-    "dev": "npm run prebuild && npm-run-all2 --parallel serve watch",
-    "serve": "serve . -l 9000",
-    "watch": "chokidar 'slides/**/*.md' 'templates/*.html' 'slides/list.json' -c 'npm run prebuild'",
-    "lint": "eslint 'scripts/**/*.js'",
-    "lint:fix": "eslint 'scripts/**/*.js' --fix",
+    "start": "node scripts/dev.js",
+    "dev": "node scripts/dev.js",
+    "build": "node scripts/build.js",
+    "check": "node scripts/build.js --check",
+    "convert": "node scripts/convert.js",
+    "dist": "node scripts/build.js --dist",
+    "test": "npm run format:check && npm run lint && npm run test:unit",
+    "test:unit": "node --test tests/",
+    "lint": "eslint 'scripts/**/*.js' 'tests/**/*.js'",
+    "lint:fix": "eslint 'scripts/**/*.js' 'tests/**/*.js' --fix",
     "format": "prettier --write '**/*.{js,json,yml,yaml}'",
     "format:check": "prettier --check '**/*.{js,json,yml,yaml}'",
-    "test": "npm run format:check && npm run lint && npm run test:build",
-    "test:build": "node scripts/build-index.js && node scripts/test-build.js",
     "clean": "rm -rf dist index.html",
-    "prepare": "husky",
-    "start": "npm run dev"
+    "prepare": "husky"
   },
   "type": "module",
   "engines": {
-    "node": ">=24.0.0",
-    "npm": ">=10.0.0"
+    "node": ">=26.0.0",
+    "npm": ">=11.0.0"
   },
   "devDependencies": {
-    "@eslint/js": "^9.17.0",
-    "chokidar-cli": "^3.0.0",
-    "cpx2": "^7.0.1",
-    "eslint": "^9.17.0",
-    "eslint-config-prettier": "^9.1.0",
-    "eslint-plugin-prettier": "^5.2.1",
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.1.9",
+    "eslint-plugin-prettier": "^5.5.7",
     "husky": "^9.1.7",
-    "lint-staged": "^15.2.11",
-    "npm-run-all2": "^7.0.2",
-    "prettier": "^3.4.2",
-    "serve": "^14.2.1"
+    "lint-staged": "^17.6.3",
+    "playwright": "^1.65.2",
+    "prettier": "^3.10.2",
+    "serve": "^14.2.8"
   },
   "dependencies": {
-    "reveal.js": "^5.1.0"
+    "reveal.js": "^6.0.2"
   },
   "keywords": [
     "presentation",

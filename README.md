@@ -1,114 +1,131 @@
 # ODevs Presents - Ignite the Holidays - Ignite Decks
 
-These are the Ignite Decks for Ignite the Holidays.
+The slide runner for Ignite the Holidays. It plays the whole night from one page: every talk in order, 20 slides each, advancing every 15 seconds on their own.
 
-You should have 20 slides without an introduction slide (or can if you need, but it will automatically have a standard one with your title and name).
+Each talk opens on a title slide (talk name and speaker) that **waits** until the presenter presses → , so the next speaker can get to the stage. Then the slides run by themselves. A small `7 / 20` counter with a countdown bar in the corner shows speakers where they are.
 
-Each slide will automatically advance with this tool every 15 seconds. One nice thing about this tool is that it does have a little "counter" so you know in relative terms how much longer that slide will be displayed.
+## Quick start
 
-If you have ANY questions, please reach out to me directly in Discord!
+```bash
+nvm use          # Node 26 (see .nvmrc)
+npm install
+npm start        # builds the newest show in shows/ and serves it at http://localhost:9000
+```
 
-## IMPORTANT IGNITE THE HOLIDAYS PARTICIPANTS INFORMATION
+Open the page in Chrome, press **F** for full screen, and you're ready.
 
-In order for me to generate the automatically advancing slide decks, I need a bit of your help.
+## Running the night
 
-Clone this repo (or) create a fork. Shoot me your github ID and I'll just add it to this repo for write privs.
+| Key | What it does |
+| --- | --- |
+| → or Space | Start the talk on its title slide. Its slides then advance on their own. |
+| A | Pause or resume the auto-advance (the counter shows **Paused**) |
+| G | Jump to a talk: type its deck name (e.g. `rust`) and press Enter |
+| O or Esc | Overview of every slide |
+| F | Full screen |
+| B or . | Black out the screen |
 
-You will find a folder in this repository called `resources\images\(your-presentation)`. In that folder, if you could drop your 20 images of your slides, a script will auto-generate the slide deck and present it using some of the magic mentioned below.
+Other key presses and clicks during a talk don't stop the timer, so a bumped keyboard won't derail anyone.
 
-Depending on what you built your slide deck in, you might be able to export the slides to images. That will make it easy. I did mine by doing a full screen presentation and then screen-shooting each one. It was relatively quick for me because it automatically saved each one in a folder then I just moved them (and remove the stupid space in the name, dumb Windows.) See below.
+You can also open a talk directly: `http://localhost:9000/#/rust`. `npm start` prints the link for every talk in the lineup. If the browser is reloaded, it comes back to the same slide.
 
-Also, please remove the file called `deleteme` in your folder. This was temporary in order for the folder to be pushed to GitHub.
+## Adding a speaker's slides
 
-> NOTE: Please include .jpg or .png images only. ALSO - File names **_cannot contain spaces_**, or bad things happen.
+Speakers send a PDF (best), a PowerPoint/Keynote file, or a folder of images. One command converts the slides and adds the talk to this year's lineup:
 
-Once you put them in the folder, push it back to this repo and submit a _PR_. Don't worry about compiling it, unless you want to play around with this for your own use.
+```bash
+npm run convert -- rust ~/Downloads/learning-rust.pdf --title "Learning Rust" --speaker "Anders Ackerman"
+```
 
-To do so, create a file named the same as your folder .md inside the slides\ folder such as `slides\mypres.md`. You can reference any of the existing files there for reference on formatting. This generates the title slide.  then you can just run the `create.sh yourfolder dark/light no` file and then `npm run dev`.
+- The first argument is the deck name: lowercase letters, numbers and dashes. It becomes the folder `resources/images/rust/` and the talk's link (`#/rust`).
+- Slides are saved as `01.png`, `02.png`, … at 1920px wide. Running it again replaces them, so updated slides are easy.
+- New talks are added before Ignite Karaoke. Re-running with `--title` or `--speaker` updates the existing entry.
+- It warns if the deck doesn't have 20 slides or isn't 16:9.
 
-The create.sh and create.ps1 files in the root create the presentation files needed. There are three switches to it.
+What you need installed:
 
-* folder_name - this is the name of the folder that your images are in. The name also needs to match the markdown file.
-* mode - (dark) or (light) - will create the deck with the Title page to be in dark mode or light mode and adjust text color.
-* random - (yes) or (no) - will randomize the deck if you are build it for improv / karaoke.
+- **PDF:** `pdftoppm`, from poppler (`sudo apt install poppler-utils`, `brew install poppler`).
+- **PowerPoint or Keynote:** LibreOffice as well (`sudo apt install libreoffice-impress`, `brew install --cask libreoffice`). Without it, the command explains what to do. The simplest fix is to export the deck to PDF first.
+- **Folder of images:** nothing. Files are copied in natural order (`slide2` before `slide10`), and spaces in names are fine.
 
-Examples:
+Preview just one deck while you work: `npm start -- --only rust`.
 
-* `.\create.ps1 welcome light no | npm run dev` will build the deck called welcome and run the slide server.
-* `bash create.sh improv-orig dark yes | npm run dev` will build the deck called improv-orig and randomize the images and start the slide server.
+## The show file
 
-> LAST NOTE: **PLEASE PLEASE** - Don't peak in the `improv-` folders. I know, they are right there and very tempting, but I'd love you have all of you help with Improv (karaoke) as well, so that would be cheating. You are all happy to fork this repo and use it down the road if you wish.
+Each year has a lineup in `shows/<year>.json`. `npm start` uses the newest one; pass a year to use another (`npm start -- 2025`).
+
+```json
+{
+  "year": 2026,
+  "theme": "dark",
+  "secondsPerSlide": 15,
+  "sponsors": [{ "name": "BlueWave" }, { "name": "Acme", "logo": "resources/images/acme.svg" }],
+  "lineup": [
+    { "deck": "welcome-2026", "kind": "info", "intro": "welcome" },
+    { "deck": "rust", "title": "Learning Rust", "speaker": "Anders Ackerman" },
+    { "deck": "break", "kind": "info" },
+    { "deck": "improv-orig", "kind": "karaoke", "title": "Ignite Karaoke" }
+  ]
+}
+```
+
+Reorder the talks by moving lines around. Each lineup entry can have:
+
+| Field | Meaning |
+| --- | --- |
+| `deck` | Folder name in `resources/images/` (required) |
+| `title`, `subtitle`, `speaker` | Shown on the generated title slide |
+| `kind` | `talk` (default, expects 20 slides), `info` (welcome/break, any number of slides, or none), or `karaoke` (20 random images, reshuffled on every build) |
+| `intro` | `false` for no title slide, or the name of a markdown file in `slides/` to use instead of a generated one |
+| `hold` | `false` to let the title slide move on by itself after 5 seconds |
+| `seconds` | Seconds per slide for this entry |
+| `slides` | Use only this many slides |
+
+Without a `title`, the title slide comes from `slides/<deck>.md` if it exists, which is how the 2025 decks work. `{{year}}` and `{{sponsors}}` in those files are filled in from the show file. That's how `welcome.md` and `break.md` stay current each year.
+
+A talk whose slides haven't arrived yet still builds: it gets a "Slides coming soon" placeholder, so the show never breaks.
+
+### Checking the lineup
+
+```bash
+npm run check
+```
+
+```text
+#  Deck          Kind     Title                          Slides    Status
+-  ------------  -------  -----------------------------  --------  ------------------------------
+1  welcome-2026  info     Ignite the Holidays            0         ok
+2  rust          talk     Learning Rust, Anders Acker…   20        ok
+3  nes           talk     Just In Time, Matthew Shapiro  0         !  no slides yet (add them with: …)
+4  improv-orig   karaoke  Ignite Karaoke, Ignite Improv  20 of 24  ok
+```
+
+## Ignite Karaoke
+
+Ignite Karaoke follows the [Ignite](http://www.ignitetalks.io/) format (20 slides, 15 seconds each), with a twist: the presenter has never seen the slides. Drop images into a folder such as `resources/images/improv-2026/` and add it with `"kind": "karaoke"`. Each build picks 20 at random in a new order.
+
+> **PLEASE PLEASE**: don't peek in the `improv-` folders. It would be cheating!
+
+## Other commands
+
+| Command | What it does |
+| --- | --- |
+| `npm run build` | Build `index.html` without starting a server |
+| `npm run dist` | Build a self-contained copy in `dist/` (for another laptop or a USB stick) |
+| `npm start -- --seconds 3` | Rehearse the whole night quickly with 3-second slides |
+| `npm test` | Formatting, lint and tests (including a headless-browser run of a show) |
+
+The tests use Playwright's Chromium. If it isn't downloaded yet, run `npx playwright install chromium` once.
 
 ## Thank you
 
-I want to thank you all for participating in Ignite the Holidays. I'm actually pretty excited about using this "tool" to present it.
+Thanks to everyone who has taken part in Ignite the Holidays.
 
-A 2025 shout out goes to Felipe Hernandez for modernizing this platform. It now is original enough to call it it's own, moving off of the generation tools that it used to use.
+A 2025 shout-out goes to Felipe Hernandez for modernizing this platform. It is now original enough to call its own, having moved off the generation tools it used to rely on.
 
----
-
-## About Ignite Improv (Karaoke)
-
-Ignite Karaokes follow the [Ignite (Enlighten us, but make it quick)](http://www.ignitetalks.io/) format -- 20 slides, each slide is up for 15 seconds. But with a twist... you don't know what slides will appear!
-
-## Thanks and Credits
+## Credits
 
 > "If I have seen further it is by standing on the shoulders of Giants." -- Isaac Newton
 
-It is built on the shoulders of:
-
-- [hakimel/reveal.js: The HTML Presentation Framework](https://github.com/hakimel/reveal.js#slide-backgrounds)
-- [slara/generator-reveal: Yeoman generator for Reveal.js](https://github.com/slara/generator-reveal)
-- [Unsplash - The internet's source of freely usable images.](https://unsplash.com)
-
-### Installation
-
-```bash
-npm install
-```
-
-### Development
-
-Start the development server with live reload:
-
-```bash
-npm run dev
-# or
-npm start
-```
-
-The presentation will be available at http://localhost:9000
-
-### Building
-
-Build the presentation for distribution:
-
-```bash
-npm run build
-```
-
-The output will be in the `dist/` directory.
-
-### Testing
-
-Run linting and build tests:
-
-```bash
-npm test
-```
-
-### Code Quality
-
-Format and lint your code:
-
-```bash
-npm run format
-npm run format:check
-npm run lint
-npm run lint:fix
-```
-
-### Other Commands
-
-- `npm run clean` - Remove build artifacts
-- `npm run prebuild` - Generate index.html from templates
+- [reveal.js: the HTML presentation framework](https://revealjs.com)
+- [Unsplash: freely usable images](https://unsplash.com)

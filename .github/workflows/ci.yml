@@ -11,31 +11,27 @@ jobs:
     name: Test and Lint
     runs-on: ubuntu-latest
 
-    strategy:
-      matrix:
-        node-version: [24.x]
-
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
-      - name: Setup Node.js ${{ matrix.node-version }}
-        uses: actions/setup-node@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
         with:
-          node-version: ${{ matrix.node-version }}
-          cache: 'npm'
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install PDF and PowerPoint converters
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends poppler-utils libreoffice-impress
 
       - name: Install dependencies
         run: npm ci
 
-      - name: Generate sample list.json for CI
-        run: echo '["welcome.md"]' > slides/list.json
+      - name: Install Chromium for the browser test
+        run: npx playwright install --with-deps chromium
 
-      - name: Run linter
-        run: npm run lint
+      - name: Check formatting, lint and run tests
+        run: npm test
 
-      - name: Build project
-        run: npm run prebuild
-
-      - name: Run tests
-        run: npm run test:build
+      - name: Build every show
+        run: for show in shows/*.json; do npm run build -- "$show"; done

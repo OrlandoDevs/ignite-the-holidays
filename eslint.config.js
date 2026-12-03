@@ -16,6 +16,9 @@ export default [
         process: 'readonly',
         console: 'readonly',
         Buffer: 'readonly',
+        URL: 'readonly',
+        setTimeout: 'readonly',
+        clearTimeout: 'readonly',
         window: 'readonly',
         document: 'readonly',
         navigator: 'readonly',
@@ -48,6 +51,6 @@ export default [
     },
   },
   {
-    ignores: ['node_modules/', 'dist/', 'bower_components/', 'index.html', 'slides/*.html'],
+    ignores: ['node_modules/', 'dist/', 'index.html', '.tmp-*/'],
   },
 ];

@@ -1,0 +1,23 @@
+{
+  "year": 2025,
+  "theme": "dark",
+  "secondsPerSlide": 15,
+  "sponsors": [{ "name": "Progress", "logo": "resources/images/progress.svg" }],
+  "lineup": [
+    { "deck": "welcome", "kind": "info" },
+    { "deck": "gap" },
+    { "deck": "rust" },
+    { "deck": "ai" },
+    { "deck": "ceo" },
+    { "deck": "eeg" },
+    { "deck": "break", "kind": "info" },
+    { "deck": "firstapp" },
+    { "deck": "intentions" },
+    { "deck": "nes" },
+    { "deck": "retooling" },
+    { "deck": "improv-old", "kind": "karaoke" },
+    { "deck": "improv-mlb", "kind": "karaoke" },
+    { "deck": "improv-projects", "kind": "karaoke" },
+    { "deck": "improv-brainrot", "kind": "karaoke" }
+  ]
+}

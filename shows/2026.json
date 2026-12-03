@@ -1,0 +1,21 @@
+{
+  "year": 2026,
+  "theme": "dark",
+  "secondsPerSlide": 15,
+  "sponsors": [
+    { "name": "BlueWave" },
+    { "name": "Informulate" },
+    { "name": "Envy Labs" },
+    { "name": "Worth AI" }
+  ],
+  "lineup": [
+    { "deck": "welcome-2026", "kind": "info", "intro": "welcome" },
+    {
+      "deck": "improv-orig",
+      "kind": "karaoke",
+      "title": "Ignite Karaoke",
+      "subtitle": "20 slides you've never seen",
+      "speaker": "Ignite Improv"
+    }
+  ]
+}

@@ -6,8 +6,8 @@
 
 # _Ignite the Holidays_
 
-# 2025
+# {{year}}
 
-<br><br>
+<br>
 
-#### Sponsored By <img src="resources/images/progress.svg" style="float: right; width: 800px;"></img>
+#### Sponsored By {{sponsors}}

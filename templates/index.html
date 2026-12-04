@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title><!-- TITLE --></title>
+    <link rel="icon" type="image/png" href="resources/images/helmet.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="node_modules/reveal.js/dist/reveal.css">
+    <link rel="stylesheet" href="node_modules/reveal.js/dist/theme/league.css" id="theme">
+
+    <style>
+      .reveal .slides { text-align: right; }
+      .reveal .theme-dark :is(h1, h2, h3, h4, h5, h6) { color: #fff; }
+      .reveal .theme-light :is(h1, h2, h3, h4, h5, h6) { color: #444; }
+
+      .reveal .sponsors {
+        display: inline-flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 0.4em 0.8em;
+        margin-left: 0.6em;
+        vertical-align: middle;
+      }
+      .reveal .sponsors img { height: 2.4em; width: auto; max-width: 800px; margin: 0; }
+
+      /* "7 / 20" in the corner during a talk, with a bar that fills up until
+         the slide changes, so speakers know where they are. */
+      #talk-counter {
+        position: fixed;
+        left: 16px;
+        bottom: 12px;
+        z-index: 40;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font: 600 18px/1 system-ui, sans-serif;
+        font-variant-numeric: tabular-nums;
+        color: rgba(255, 255, 255, 0.8);
+        background: rgba(0, 0, 0, 0.5);
+        padding: 6px 10px;
+        border-radius: 6px;
+        pointer-events: none;
+      }
+      #talk-counter[hidden] { display: none; }
+      #talk-counter .timer {
+        width: 64px;
+        height: 6px;
+        border-radius: 3px;
+        background: rgba(255, 255, 255, 0.2);
+        overflow: hidden;
+      }
+      #talk-counter .timer span {
+        display: block;
+        height: 100%;
+        background: #ff5d3a;
+        transform-origin: left;
+        transform: scaleX(0);
+      }
+      #talk-counter.running .timer span { animation: fill linear forwards; }
+      #talk-counter.paused .timer span { animation-play-state: paused; }
+      #talk-counter.paused .count::before { content: "Paused  "; color: #ffb347; }
+      @keyframes fill { to { transform: scaleX(1); } }
+    </style>
+  </head>
+
+  <body>
+    <div class="reveal">
+      <div class="slides">
+<!-- SLIDES -->
+      </div>
+    </div>
+    <div id="talk-counter" hidden>
+      <span class="count"></span><span class="timer"><span></span></span>
+    </div>
+
+    <script src="node_modules/reveal.js/dist/reveal.js"></script>
+    <script src="node_modules/reveal.js/dist/plugin/markdown.js"></script>
+    <script src="node_modules/reveal.js/dist/plugin/notes.js"></script>
+    <script src="node_modules/reveal.js/dist/plugin/zoom.js"></script>
+    <script>
+      const SHOW = /* CONFIG */ {};
+      const counter = document.getElementById('talk-counter');
+      const count = counter.querySelector('.count');
+      const bar = counter.querySelector('.timer span');
+      let paused = false;
+
+      Reveal.initialize({
+        controls: true,
+        progress: true,
+        hash: true,
+        center: false,
+        width: '95%',
+        height: '100%',
+        margin: 0.04,
+        // Every slide sets its own timer; this just turns auto-advance on.
+        autoSlide: 15000,
+        // Don't pause just because someone pressed a key or clicked: during a
+        // talk the slides keep going. Only A pauses (bound below).
+        autoSlideStoppable: false,
+        transition: 'slide',
+        plugins: [RevealMarkdown, RevealNotes, RevealZoom],
+      });
+
+      Reveal.addKeyBinding({ keyCode: 65, key: 'A', description: 'Pause or resume' }, () =>
+        Reveal.toggleAutoSlide()
+      );
+
+      // Restarts the countdown bar for the current slide.
+      function restartTimer(slide) {
+        const ms = Number(slide.dataset.autoslide);
+        counter.classList.toggle('running', ms > 0);
+        counter.classList.toggle('paused', paused);
+        bar.style.animation = 'none';
+        void bar.offsetWidth; // let the browser forget the old animation
+        bar.style.animation = '';
+        bar.style.animationDuration = `${ms}ms`;
+      }
+
+      function onSlide(slide) {
+        const total = slide.dataset.total;
+        counter.hidden = !SHOW.showCounter || !total;
+        if (!total) return;
+        count.textContent = `${slide.dataset.slide} / ${total}`;
+        restartTimer(slide);
+      }
+
+      Reveal.on('ready', (event) => onSlide(event.currentSlide));
+      Reveal.on('slidechanged', (event) => onSlide(event.currentSlide));
+      // reveal.js starts the slide's full time over when resuming, so the bar does too.
+      Reveal.on('autoslideresumed', () => {
+        paused = false;
+        onSlide(Reveal.getCurrentSlide());
+      });
+      Reveal.on('autoslidepaused', () => {
+        paused = true;
+        counter.classList.add('paused');
+      });
+    </script>
+  </body>
+</html>

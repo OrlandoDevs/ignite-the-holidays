@@ -118,10 +118,15 @@ function fillPlaceholders(markdown, show) {
     .replaceAll('{{sponsors}}', sponsorsHtml(show.sponsors));
 }
 
+const LONG_TITLE = 40;
+
 function generatedTitle(entry, show) {
   const lines = ['#### Orlando Devs Proudly Presents', ''];
   lines.push(`## *Ignite the Holidays - ${escapeMarkdown(show.year ?? '')}*`, '', '<br><br>', '');
-  lines.push(`# ${escapeMarkdown(entry.title ?? entry.deck)}`, '');
+  const title = entry.title ?? entry.deck;
+  // A long title at full size pushes the speaker's name off the slide.
+  const heading = title.length > LONG_TITLE ? '##' : '#';
+  lines.push(`${heading} ${escapeMarkdown(title)}`, '');
   if (entry.subtitle) lines.push(`## ${escapeMarkdown(entry.subtitle)}`, '');
   if (entry.speaker) lines.push('<br><br>', '', `### _[ ${escapeMarkdown(entry.speaker)} ]_`);
   return lines.join('\n');

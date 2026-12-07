@@ -3,13 +3,81 @@
   "theme": "dark",
   "secondsPerSlide": 15,
   "sponsors": [
-    { "name": "BlueWave" },
-    { "name": "Informulate" },
-    { "name": "Envy Labs" },
-    { "name": "Worth AI" }
+    {
+      "name": "BlueWave"
+    },
+    {
+      "name": "Informulate"
+    },
+    {
+      "name": "Envy Labs"
+    },
+    {
+      "name": "Worth AI"
+    }
   ],
   "lineup": [
-    { "deck": "welcome-2026", "kind": "info", "intro": "welcome" },
+    {
+      "deck": "welcome-2026",
+      "kind": "info",
+      "intro": "welcome"
+    },
+    {
+      "deck": "gorman",
+      "title": "RSI: Recursive Self Improvement",
+      "speaker": "Will Gorman"
+    },
+    {
+      "deck": "weiss",
+      "title": "An Instructional Designer, an AI Coding Agent and More Than 64,000 Games",
+      "speaker": "Rachel Weiss"
+    },
+    {
+      "deck": "pompey",
+      "title": "What Still Needs a Human: Running My Business with AI Agents",
+      "speaker": "Brian Pompey"
+    },
+    {
+      "deck": "robbins",
+      "title": "One Researcher. 48 Hours. Six-Figure AI Bill.",
+      "speaker": "Paul Robbins"
+    },
+    {
+      "deck": "pecoraro",
+      "title": "AI Governance Explained with Easy Acronyms",
+      "speaker": "Christopher Pecoraro"
+    },
+    {
+      "deck": "gerdzhikov",
+      "title": "SaaS Websites Are Now the Blueprint for Competitors With AI",
+      "speaker": "Angel Gerdzhikov"
+    },
+    {
+      "deck": "intermission-2026",
+      "kind": "info",
+      "title": "Intermission",
+      "subtitle": "Part two starts at 8:10pm"
+    },
+    {
+      "deck": "syed",
+      "title": "The QR Code Is Hiding Something",
+      "speaker": "Muntaser Syed"
+    },
+    {
+      "deck": "echeverria",
+      "title": "What My Grandma Taught Me About Load Testing",
+      "speaker": "Delvis Echeverria"
+    },
+    {
+      "deck": "lech",
+      "title": "Pruning the Darkest Timeline of Hiring",
+      "speaker": "Andy Lech"
+    },
+    {
+      "deck": "reed",
+      "title": "Free Associating with AI",
+      "speaker": "Jerry Reed"
+    },
     {
       "deck": "improv-orig",
       "kind": "karaoke",

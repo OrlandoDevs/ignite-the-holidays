@@ -57,6 +57,24 @@ test('each talk gets a held title slide and timed image slides, in lineup order'
   assert.match(html, /### _\[ Ada \]_/);
 });
 
+test('long titles get a smaller heading so the speaker still fits', () => {
+  const long = 'An Instructional Designer, an AI Coding Agent and More Than 64,000 Games';
+  const root = makeRoot(
+    { a: 1, b: 1 },
+    {
+      year: 2026,
+      lineup: [
+        { deck: 'a', title: 'Short title' },
+        { deck: 'b', title: long },
+      ],
+    }
+  );
+  buildShow({ showPath: resolveShowPath('2026', root), root });
+  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  assert.match(html, /^# Short title$/m);
+  assert.match(html, new RegExp(`^## ${long}$`, 'm'));
+});
+
 test('titles and speakers are escaped', () => {
   const root = makeRoot(
     { x: 1 },

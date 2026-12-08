@@ -71,7 +71,12 @@ export function makeRoot(decks = {}, show = null) {
   for (const dir of ['shows', 'slides', 'resources/images']) {
     fs.mkdirSync(path.join(root, dir), { recursive: true });
   }
-  for (const bg of ['ith-background.png', 'ith-black-background.png', 'helmet.png']) {
+  for (const bg of [
+    'ith-background.png',
+    'ith-black-background.png',
+    'ith-winter-background.png',
+    'helmet.png',
+  ]) {
     fs.copyFileSync(
       path.join(ROOT, 'resources', 'images', bg),
       path.join(root, 'resources', 'images', bg)

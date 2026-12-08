@@ -1,6 +1,6 @@
 {
   "year": 2026,
-  "theme": "dark",
+  "theme": "winter",
   "secondsPerSlide": 15,
   "sponsors": [
     {
@@ -20,7 +20,8 @@
     {
       "deck": "welcome-2026",
       "kind": "info",
-      "intro": "welcome"
+      "intro": "welcome",
+      "seconds": 0
     },
     {
       "deck": "gorman",

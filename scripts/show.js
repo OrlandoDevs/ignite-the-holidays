@@ -19,9 +19,12 @@ const KINDS = {
   karaoke: { expect: 20, shuffle: true, limit: 20 },
 };
 
+// Title-slide backgrounds. `color` shows while the image loads.
 const THEMES = {
-  dark: { background: 'resources/images/ith-black-background.png' },
-  light: { background: 'resources/images/ith-background.png' },
+  dark: { background: 'resources/images/ith-black-background.png', color: '#000' },
+  light: { background: 'resources/images/ith-background.png', color: '#fff' },
+  // Orlando Devs navy with a little snow.
+  winter: { background: 'resources/images/ith-winter-background.png', color: '#0a2c47' },
 };
 
 const naturalSort = (a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' });
@@ -192,6 +195,7 @@ export function planShow(show, { root = ROOT, only = null, seconds = null } = {}
       seconds: seconds ?? entry.seconds ?? show.secondsPerSlide ?? 15,
       themeName: entry.theme ?? show.theme ?? 'dark',
       background: (THEMES[entry.theme] ?? theme).background,
+      backgroundColor: (THEMES[entry.theme] ?? theme).color,
       warnings,
     };
   });
@@ -203,7 +207,7 @@ function titleSection(talk) {
     `class="title-slide theme-${escapeHtml(talk.themeName)}"`,
     'data-markdown',
     `data-background-image="${urlPath(talk.background)}"`,
-    'data-background-color="#000"',
+    `data-background-color="${talk.backgroundColor}"`,
     `data-talk="${talk.id}"`,
     // A title slide waits for the presenter; otherwise it moves on after 5s.
     talk.hold ? 'data-hold data-autoslide="0"' : 'data-autoslide="5000"',

@@ -11,7 +11,9 @@
 
     <style>
       .reveal .slides { text-align: right; }
-      .reveal .theme-dark :is(h1, h2, h3, h4, h5, h6) { color: #fff; }
+      .reveal :is(.theme-dark, .theme-winter) :is(h1, h2, h3, h4, h5, h6) { color: #fff; }
+      /* Keep titles clear of the helmet on the left of the background. */
+      .reveal .slides > section.title-slide { padding-left: 44%; box-sizing: border-box; }
       .reveal .theme-light :is(h1, h2, h3, h4, h5, h6) { color: #444; }
 
       .reveal .sponsors {

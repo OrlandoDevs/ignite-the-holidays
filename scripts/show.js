@@ -23,8 +23,8 @@ const KINDS = {
 const THEMES = {
   dark: { background: 'resources/images/ith-black-background.png', color: '#000' },
   light: { background: 'resources/images/ith-background.png', color: '#fff' },
-  // Orlando Devs navy with a little snow.
-  winter: { background: 'resources/images/ith-winter-background.png', color: '#0a2c47' },
+  // Plain Orlando Devs navy with the logo from the website.
+  odevs: { background: 'resources/images/ith-odevs-background.svg', color: '#0a2c47' },
 };
 
 const naturalSort = (a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' });

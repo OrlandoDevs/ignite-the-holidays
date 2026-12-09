@@ -74,7 +74,7 @@ export function makeRoot(decks = {}, show = null) {
   for (const bg of [
     'ith-background.png',
     'ith-black-background.png',
-    'ith-winter-background.png',
+    'ith-odevs-background.svg',
     'helmet.png',
   ]) {
     fs.copyFileSync(

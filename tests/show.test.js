@@ -8,6 +8,7 @@ import {
   formatStatus,
   loadShow,
   planShow,
+  renderSections,
   resolveShowPath,
 } from '../scripts/show.js';
 import { makeRoot, writeShow } from './helpers.js';
@@ -119,6 +120,69 @@ test('karaoke picks 20 shuffled images from a bigger folder', () => {
     orders.add(karaoke.images.join());
   }
   assert.ok(orders.size > 1, 'order changes between builds');
+});
+
+test('karaoke rounds draw from a shared pool without repeating a slide', () => {
+  const round = (n) => ({
+    deck: 'karaoke',
+    kind: 'karaoke',
+    title: 'Ignite Karaoke',
+    subtitle: `Volunteer ${n} of 5`,
+    pool: { photos: 3, memes: 1 },
+  });
+  const root = makeRoot(
+    { photos: 24, memes: 6 },
+    { year: 2026, lineup: [1, 2, 3, 4, 5].map(round) }
+  );
+  const plan = planShow(loadShow(resolveShowPath('2026', root)), { root });
+  assert.deepEqual(
+    plan.map((r) => r.id),
+    ['karaoke', 'karaoke-2', 'karaoke-3', 'karaoke-4', 'karaoke-5']
+  );
+  for (const r of plan) {
+    assert.equal(r.images.length, 4);
+    assert.equal(r.images.filter((i) => i.includes('/memes/')).length, 1);
+    assert.deepEqual(r.warnings, []);
+  }
+  const every = plan.flatMap((r) => r.images);
+  assert.equal(new Set(every).size, 20, 'no slide repeats across rounds');
+});
+
+test('a deck without a title slide can still be linked to', () => {
+  const root = makeRoot(
+    { otab: 1 },
+    { year: 2026, lineup: [{ deck: 'otab', kind: 'info', intro: false }] }
+  );
+  const html = renderSections(planShow(loadShow(resolveShowPath('2026', root)), { root }));
+  assert.match(html, /<section id="otab" data-background-image=/);
+});
+
+test('smallTitle shrinks a short title so a subtitle fits', () => {
+  const root = makeRoot(
+    {},
+    {
+      year: 2026,
+      lineup: [{ deck: 'k', kind: 'info', title: 'Ignite Karaoke', smallTitle: true }],
+    }
+  );
+  const [k] = planShow(loadShow(resolveShowPath('2026', root)), { root });
+  assert.match(k.titleSlide.markdown, /^## Ignite Karaoke$/m);
+});
+
+test('a karaoke round warns when its pool runs out', () => {
+  const root = makeRoot(
+    { memes: 5 },
+    {
+      year: 2026,
+      lineup: [
+        { deck: 'a', kind: 'karaoke', pool: { memes: 4 } },
+        { deck: 'b', kind: 'karaoke', pool: { memes: 4 } },
+      ],
+    }
+  );
+  const [, second] = planShow(loadShow(resolveShowPath('2026', root)), { root });
+  assert.equal(second.images.length, 1);
+  assert.deepEqual(second.warnings, ['1 slides, wanted 4 (the pool ran out)']);
 });
 
 test('info decks can be just a title slide, filled from a markdown file', () => {

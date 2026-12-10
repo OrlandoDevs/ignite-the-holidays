@@ -75,11 +75,65 @@
       "speaker": "Jerry Reed"
     },
     {
-      "deck": "improv-orig",
+      "deck": "otab",
+      "kind": "info",
+      "intro": false,
+      "seconds": 60
+    },
+    {
+      "deck": "karaoke",
       "kind": "karaoke",
       "title": "Ignite Karaoke",
-      "subtitle": "20 slides you've never seen",
-      "speaker": "Ignite Improv"
+      "subtitle": "Volunteer 1 of 5",
+      "pool": {
+        "improv-orig": 3,
+        "improv-ai": 1
+      },
+      "smallTitle": true
+    },
+    {
+      "deck": "karaoke",
+      "kind": "karaoke",
+      "title": "Ignite Karaoke",
+      "subtitle": "Volunteer 2 of 5",
+      "pool": {
+        "improv-orig": 3,
+        "improv-ai": 1
+      },
+      "smallTitle": true
+    },
+    {
+      "deck": "karaoke",
+      "kind": "karaoke",
+      "title": "Ignite Karaoke",
+      "subtitle": "Volunteer 3 of 5",
+      "pool": {
+        "improv-orig": 3,
+        "improv-ai": 1
+      },
+      "smallTitle": true
+    },
+    {
+      "deck": "karaoke",
+      "kind": "karaoke",
+      "title": "Ignite Karaoke",
+      "subtitle": "Volunteer 4 of 5",
+      "pool": {
+        "improv-orig": 3,
+        "improv-ai": 1
+      },
+      "smallTitle": true
+    },
+    {
+      "deck": "karaoke",
+      "kind": "karaoke",
+      "title": "Ignite Karaoke",
+      "subtitle": "Volunteer 5 of 5",
+      "pool": {
+        "improv-orig": 3,
+        "improv-ai": 1
+      },
+      "smallTitle": true
     }
   ]
 }

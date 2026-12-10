@@ -80,6 +80,8 @@ Reorder the talks by moving lines around. Each lineup entry can have:
 | `hold` | `false` to let the title slide move on by itself after 5 seconds |
 | `seconds` | Seconds per slide for this entry |
 | `slides` | Use only this many slides |
+| `pool` | Karaoke only: how many random slides to take from each folder, e.g. `{ "improv-orig": 3, "improv-ai": 1 }`. Entries that share a folder never repeat a slide. |
+| `smallTitle` | `true` to use a smaller title, so a short title and its subtitle both fit |
 
 Without a `title`, the title slide comes from `slides/<deck>.md` if it exists, which is how the 2025 decks work. `{{year}}` and `{{sponsors}}` in those files are filled in from the show file. That's how `welcome.md` and `break.md` stay current each year.
 
@@ -103,6 +105,8 @@ npm run check
 ## Ignite Karaoke
 
 Ignite Karaoke follows the [Ignite](http://www.ignitetalks.io/) format (20 slides, 15 seconds each), with a twist: the presenter has never seen the slides. Drop images into a folder such as `resources/images/improv-2026/` and add it with `"kind": "karaoke"`. Each build picks 20 at random in a new order.
+
+To give several volunteers a turn, split it into rounds: one karaoke entry per round, each with its own title slide (which waits for → while the next volunteer gets on stage) and a `pool`. In 2026 there are five rounds of four slides, each with three photos from `improv-orig` and one AI joke slide from `improv-ai`.
 
 > **PLEASE PLEASE**: don't peek in the `improv-` folders. It would be cheating!
 

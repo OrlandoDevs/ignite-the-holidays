@@ -128,7 +128,7 @@ function generatedTitle(entry, show) {
   lines.push(`## *Ignite the Holidays - ${escapeMarkdown(show.year ?? '')}*`, '', '<br><br>', '');
   const title = entry.title ?? entry.deck;
   // A long title at full size pushes the speaker's name off the slide.
-  const heading = title.length > LONG_TITLE ? '##' : '#';
+  const heading = title.length > LONG_TITLE || entry.smallTitle ? '##' : '#';
   lines.push(`${heading} ${escapeMarkdown(title)}`, '');
   if (entry.subtitle) lines.push(`## ${escapeMarkdown(entry.subtitle)}`, '');
   if (entry.speaker) lines.push('<br><br>', '', `### _[ ${escapeMarkdown(entry.speaker)} ]_`);
@@ -163,15 +163,32 @@ export function planShow(show, { root = ROOT, only = null, seconds = null } = {}
   }
   const theme = THEMES[show.theme] ?? THEMES.dark;
   const usedIds = new Map();
+  // Shuffled images left in each folder, shared by every entry that draws from
+  // a pool, so karaoke rounds never repeat a slide.
+  const remaining = new Map();
+  const draw = (folder, count) => {
+    if (!remaining.has(folder)) remaining.set(folder, shuffle(deckImages(folder, root)));
+    return remaining.get(folder).splice(0, count);
+  };
 
   return lineup.map((entry) => {
     const kind = entry.kind ?? 'talk';
     const rules = KINDS[kind];
-    const all = deckImages(entry.deck, root);
+    const pool = entry.pool ? Object.entries(entry.pool) : null;
+    const all = pool
+      ? pool.flatMap(([folder]) => deckImages(folder, root))
+      : deckImages(entry.deck, root);
     const doShuffle = entry.shuffle ?? rules.shuffle;
-    const limit = entry.slides ?? rules.limit;
-    let images = doShuffle ? shuffle(all) : all;
-    if (limit) images = images.slice(0, limit);
+    const limit = pool
+      ? pool.reduce((n, [, count]) => n + count, 0)
+      : (entry.slides ?? rules.limit);
+    let images;
+    if (pool) {
+      images = shuffle(pool.flatMap(([folder, count]) => draw(folder, count)));
+    } else {
+      images = doShuffle ? shuffle(all) : all;
+      if (limit) images = images.slice(0, limit);
+    }
 
     const count = usedIds.get(entry.deck) ?? 0;
     usedIds.set(entry.deck, count + 1);
@@ -180,7 +197,9 @@ export function planShow(show, { root = ROOT, only = null, seconds = null } = {}
     const warnings = [];
     if (all.length === 0 && kind !== 'info') {
       warnings.push(`no slides yet (add them with: npm run convert -- ${entry.deck} <file>)`);
-    } else if (rules.expect && images.length !== rules.expect && !entry.slides) {
+    } else if (pool && images.length < limit) {
+      warnings.push(`${images.length} slides, wanted ${limit} (the pool ran out)`);
+    } else if (!pool && rules.expect && images.length !== rules.expect && !entry.slides) {
       warnings.push(`${images.length} slides, expected ${rules.expect}`);
     }
 
@@ -218,6 +237,8 @@ function titleSection(talk) {
 
 function imageSection(talk, image, index, total) {
   const attrs = [
+    // Without a title slide, the first image carries the id so #/<deck> links work.
+    ...(index === 0 && !talk.titleSlide ? [`id="${talk.id}"`] : []),
     `data-background-image="${urlPath(image)}"`,
     'data-background-size="contain"',
     'data-background-color="#000"',

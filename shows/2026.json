@@ -76,6 +76,12 @@
       "seconds": 60
     },
     {
+      "deck": "intermission-2026",
+      "kind": "info",
+      "title": "Intermission",
+      "subtitle": "Ignite Karaoke starts at 8:35pm"
+    },
+    {
       "deck": "karaoke",
       "kind": "karaoke",
       "title": "Ignite Karaoke",
